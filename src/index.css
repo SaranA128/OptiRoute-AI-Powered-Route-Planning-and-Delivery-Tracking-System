@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom dark-mode styles for the entire app */
+body {
+  background-color: #0c0c0e;
+  color: #f4f4f5;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Leaflet map styling and dark theme filter */
+.leaflet-container {
+  z-index: 1;
+  background-color: #18181b !important;
+}
+
+/* Stunning high-tech dark mode OSM tiles */
+.leaflet-container .leaflet-tile-container {
+  filter: invert(100%) hue-rotate(180deg) brightness(85%) contrast(95%);
+}
+
+.leaflet-bar {
+  border: 1px solid #27272a !important;
+}
+
+.leaflet-bar a {
+  background-color: #18181b !important;
+  color: #fafafa !important;
+  border-bottom: 1px solid #27272a !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #27272a !important;
+}
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background-color: #18181b !important;
+  color: #fafafa !important;
+  border: 1px solid #27272a;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #121214;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-500 active:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-indigo-900/20 flex items-center justify-center gap-1.5;
+  }
+  .btn-secondary {
+    @apply bg-zinc-800 text-zinc-200 px-4 py-2 rounded-lg text-sm font-medium border border-zinc-700 hover:bg-zinc-700 hover:text-white transition flex items-center justify-center gap-1.5;
+  }
+  .card {
+    @apply bg-zinc-900 rounded-xl border border-zinc-800/80 shadow-xl shadow-black/20 p-5;
+  }
+  .input {
+    @apply w-full bg-zinc-950 border border-zinc-800 text-zinc-100 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-zinc-600 transition;
+  }
+  
+  /* Status Badges */
+  .badge-pending {
+    @apply bg-amber-950/40 text-amber-400 border border-amber-900/30 text-xs px-2.5 py-0.5 rounded-full font-semibold;
+  }
+  .badge-assigned {
+    @apply bg-sky-950/40 text-sky-400 border border-sky-900/30 text-xs px-2.5 py-0.5 rounded-full font-semibold;
+  }
+  .badge-in_progress {
+    @apply bg-purple-950/40 text-purple-400 border border-purple-900/30 text-xs px-2.5 py-0.5 rounded-full font-semibold;
+  }
+  .badge-delivered {
+    @apply bg-emerald-950/40 text-emerald-400 border border-emerald-900/30 text-xs px-2.5 py-0.5 rounded-full font-semibold;
+  }
+  .badge-failed {
+    @apply bg-rose-950/40 text-rose-400 border border-rose-900/30 text-xs px-2.5 py-0.5 rounded-full font-semibold;
+  }
+}
